@@ -50,26 +50,26 @@ The repository ships with a reproducible quick-mode experiment set. These number
 
 ## Model intuition
 
-The market maker maintains a posterior distribution over the latent fair value \(V\).
+The market maker maintains a posterior distribution over the latent fair value $V$.
 
 A noisy signal is modeled as
 
-\[
+$$
 S_t = V + \epsilon_t,
 \qquad \epsilon_t \sim \mathcal N(0,\sigma_s^2).
-\]
+$$
 
-An informed trader observes a noisy estimate of \(V\) and buys when the ask appears cheap or sells when the bid appears rich. Therefore, observing a customer buy changes the posterior via
+An informed trader observes a noisy estimate of $V$ and buys when the ask appears cheap or sells when the bid appears rich. Therefore, observing a customer buy changes the posterior via
 
-\[
+$$
 p(V\mid Buy) \propto P(Buy\mid V)p(V).
-\]
+$$
 
 The market maker then quotes around an inventory-adjusted reservation price
 
-\[
+$$
 r_t = \hat V_t - \gamma q_t,
-\]
+$$
 
 so a long inventory position shifts quotes downward and encourages inventory reduction.
 
@@ -94,9 +94,7 @@ bayesian-market-making/
 │   └── run_research.py
 ├── tests/
 ├── results/                     # tables, plots, research report
-├── docs/                        # recruiter-facing HTML overview
-├── LEARNING_GUIDE.md
-└── INTERVIEW_CHECKLIST.md
+└── docs/                        # recruiter-facing HTML overview
 ```
 
 ## Run locally
@@ -155,6 +153,8 @@ This is intentionally a transparent educational simulator, **not a production tr
 - only one strategic market maker is modeled;
 - real latency, fees, hidden liquidity, venue rules, and queue uncertainty are omitted.
 
+Those limitations are explicit so the model remains inspectable and the results can be explained.
+
 ## Possible next extensions
 
 - infer the informed-trader probability online;
@@ -163,3 +163,15 @@ This is intentionally a transparent educational simulator, **not a production tr
 - implement an Avellaneda–Stoikov benchmark;
 - calibrate event rates to public order-book data;
 - reimplement the matching engine in OCaml or Rust and benchmark latency.
+
+## CV summary
+
+**Bayesian Market Making under Adverse Selection — Python**
+
+- Developed an event-driven limit-order-book simulator with price-time priority, cancellations, and partial fills.
+- Implemented Bayesian fair-value inference from noisy signals and signed order flow under informed and liquidity traders.
+- Designed inventory- and uncertainty-aware quoting policies and evaluated strategy risk through Monte Carlo simulation, parameter search, and out-of-sample testing.
+
+---
+
+**Educational/research use only. The simulated results do not imply real-world trading profitability.**

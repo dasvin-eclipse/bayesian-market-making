@@ -11,64 +11,64 @@ The project combines an event-driven limit-order-book engine, Bayesian inference
 ### 1. Latent fair value
 A session has an unobserved fundamental value
 
-\[
+$$
 V \sim \mathcal N(\mu_0,\sigma_0^2).
-\]
+$$
 
-The market maker starts with a discretized Gaussian prior over possible values of \(V\).
+The market maker starts with a discretized Gaussian prior over possible values of $V$.
 
 ### 2. Noisy signals
 With some probability it observes
 
-\[
+$$
 S_t = V + \epsilon_t,\qquad \epsilon_t\sim\mathcal N(0,\sigma_s^2),
-\]
+$$
 
 and updates by Bayes' rule.
 
 ### 3. Informed order flow
 An informed trader sees
 
-\[
+$$
 X_t = V + \eta_t,\qquad \eta_t\sim\mathcal N(0,\sigma_I^2)
-\]
+$$
 
 and buys if its estimate is sufficiently above the ask, sells if sufficiently below the bid, and otherwise does nothing.
 
 Noise/liquidity traders are directionally random, but their probability of crossing the market falls exponentially with the quoted spread:
 
-\[
+$$
 p_N(s)=p_{N,0}e^{-s/k}.
-\]
+$$
 
 This prevents the unrealistic loophole in which a market maker could quote arbitrarily wide spreads and still receive the same uninformed flow. Therefore, for a customer buy,
 
-\[
+$$
 P(Buy\mid V)=p_I P(X_t>ask+c\mid V)+(1-p_I)\frac{p_N}{2}.
-\]
+$$
 
 The market maker treats the observed trade sign as evidence:
 
-\[
+$$
 p(V\mid Buy)\propto P(Buy\mid V)p(V).
-\]
+$$
 
 A buy therefore tends to move the posterior fair value upward, while a sell moves it downward.
 
 ### 4. Inventory-aware quoting
-The posterior mean is the current fair-value estimate \(\hat V_t\). The reservation price is
+The posterior mean is the current fair-value estimate $\hat V_t$. The reservation price is
 
-\[
+$$
 r_t=\hat V_t-\gamma q_t,
-\]
+$$
 
-where positive \(q_t\) means the market maker is long. A long position therefore shifts both quotes downward to encourage inventory reduction.
+where positive $q_t$ means the market maker is long. A long position therefore shifts both quotes downward to encourage inventory reduction.
 
 The half-spread is
 
-\[
+$$
 h_t=h_0+\alpha\sigma_t+\beta p_I,
-\]
+$$
 
 so uncertainty and a higher probability of informed trading both widen the market.
 
@@ -139,9 +139,9 @@ It searches combinations of:
 
 using an objective of the form
 
-\[
+$$
 J=E[PnL]-\lambda\,\mathrm{Std}(PnL)-\eta E[\max_t |q_t|].
-\]
+$$
 
 The selected parameters are then evaluated on a different Monte Carlo seed set rather than reported only in-sample.
 
@@ -181,3 +181,16 @@ These limitations are useful discussion points rather than things to hide.
 - implement an Avellaneda–Stoikov benchmark;
 - calibrate event rates to public order-book data;
 - reimplement the matching engine in OCaml or Rust and benchmark it.
+
+## Possible CV wording — only after you understand the project
+
+**Bayesian Market Making under Adverse Selection — Python**
+
+- Developed an event-driven limit-order-book simulator with price-time priority, cancellations, and partial fills.
+- Implemented Bayesian fair-value inference from noisy signals and signed order flow under a mixture of informed and noise traders.
+- Designed inventory- and uncertainty-aware quoting policies and evaluated PnL/risk across reproducible Monte Carlo experiments.
+- Performed parameter selection on simulated training sessions and out-of-sample strategy evaluation.
+
+## Important
+
+This project is educational. It does **not** claim that a simulated strategy is profitable in real markets.
