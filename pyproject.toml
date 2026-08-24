@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bayesian-market-making"
+version = "1.0.0"
+description = "Research-style Bayesian market-making simulator under adverse selection"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+    "pandas>=2.0",
+    "matplotlib>=3.8",
+    "scipy>=1.11",
+    "tabulate>=0.9"
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
