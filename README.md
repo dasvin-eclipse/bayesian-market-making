@@ -163,4 +163,3 @@ This is intentionally a transparent educational simulator, **not a production tr
 - implement an Avellaneda–Stoikov benchmark;
 - calibrate event rates to public order-book data;
 - reimplement the matching engine in OCaml or Rust and benchmark latency.
-*
