@@ -155,8 +155,6 @@ This is intentionally a transparent educational simulator, **not a production tr
 - only one strategic market maker is modeled;
 - real latency, fees, hidden liquidity, venue rules, and queue uncertainty are omitted.
 
-Those limitations are explicit so the model remains inspectable and the results can be explained.
-
 ## Possible next extensions
 
 - infer the informed-trader probability online;
@@ -165,15 +163,4 @@ Those limitations are explicit so the model remains inspectable and the results 
 - implement an Avellaneda–Stoikov benchmark;
 - calibrate event rates to public order-book data;
 - reimplement the matching engine in OCaml or Rust and benchmark latency.
-
-## CV summary
-
-**Bayesian Market Making under Adverse Selection — Python**
-
-- Developed an event-driven limit-order-book simulator with price-time priority, cancellations, and partial fills.
-- Implemented Bayesian fair-value inference from noisy signals and signed order flow under informed and liquidity traders.
-- Designed inventory- and uncertainty-aware quoting policies and evaluated strategy risk through Monte Carlo simulation, parameter search, and out-of-sample testing.
-
----
-
-**Educational/research use only. The simulated results do not imply real-world trading profitability.**
+*
